@@ -1,0 +1,52 @@
+package com.example.gestion_citas.controller;
+
+import com.example.gestion_citas.dto.CitaDto;
+import com.example.gestion_citas.dto.EliminarCitaDto;
+import com.example.gestion_citas.service.impl.CitasService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("api/citas/v1")
+public class CitasController {
+
+    private final CitasService citasService;
+
+    public CitasController(CitasService citasService) {
+        this.citasService = citasService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<CitaDto>> obtenerCitas(){
+        List<CitaDto> citaDtos = citasService.obtenerCitas();
+        return ResponseEntity.ok(citaDtos);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CitaDto> obtenerCitaById(@PathVariable Long id){
+        CitaDto citaDto = citasService.obtenerCita(id);
+        return ResponseEntity.ok(citaDto);
+    }
+
+    @PostMapping("/crearCita")
+    public ResponseEntity<CitaDto> crearCita(@RequestBody CitaDto citaDto){
+        CitaDto citaDtoCreada = citasService.crearCita(citaDto);
+        return ResponseEntity.ok(citaDtoCreada);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<EliminarCitaDto> eliminarCitaById(@PathVariable Long id){
+        EliminarCitaDto eliminarCitaDto = new EliminarCitaDto("Cita eliminada exitosamente con id: [{}]" + id);
+        citasService.eliminarCita(id);
+        return ResponseEntity.ok(eliminarCitaDto);
+    }
+
+}

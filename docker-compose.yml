@@ -1,0 +1,49 @@
+services:
+  gestion-clientes:
+    build:
+      context: ./gestion-clientes
+      dockerfile: Dockerfile
+    image: ms-gestion-clientes:latest
+    container_name: ms-gestion-clientes
+    environment:
+      TZ: America/Santiago
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://host.docker.internal:9092/test
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.h2.Driver
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.H2Dialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks: [vet-net]
+    # En Linux hace falta esta línea:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  mascotas:
+    build:
+      context: ./mascotas
+      dockerfile: Dockerfile
+    image: ms-mascotas:latest
+    container_name: ms-mascotas
+    environment:
+      TZ: America/Santiago
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:h2:tcp://host.docker.internal:9092/test
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.h2.Driver
+      SPRING_DATASOURCE_USERNAME: sa
+      SPRING_DATASOURCE_PASSWORD: ""
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.H2Dialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: none   # que solo uno haga DDL
+    ports:
+      - "8081:8080"
+    restart: unless-stopped
+    networks: [vet-net]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  vet-net:
+    driver: bridge
