@@ -1,12 +1,11 @@
 package com.example.mascotas.exception;
 
-public class MascotaNotFoundException extends RuntimeException{
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
-    public MascotaNotFoundException(Exception ex){
-        super(ex);
-    }
-
-    public MascotaNotFoundException(Exception ex, String mensaje){
-        super(mensaje, ex);
+@ResponseStatus(HttpStatus.NOT_FOUND)
+public class MascotaNotFoundException extends RuntimeException {
+    public MascotaNotFoundException(Long id) {
+        super("No se encontró la mascota con id=" + id);
     }
 }

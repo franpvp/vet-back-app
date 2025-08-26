@@ -16,6 +16,10 @@ public class MascotaDto {
 
     @NotNull(message = "El nombre de la mascota no puede ser nulo")
     private String nombre;
+    @NotNull(message = "La especie de la mascota no puede ser nulo")
+    private Integer especie;
+    @NotNull(message = "La raza de la mascota no puede ser nulo")
+    private String raza;
     @NotNull(message = "La edad de la mascota no puede ser nulo")
     private Integer edad;
     @NotNull(message = "El peso de la mascota no puede ser nulo")

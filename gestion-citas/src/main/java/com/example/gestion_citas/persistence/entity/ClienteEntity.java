@@ -36,5 +36,7 @@ public class ClienteEntity {
     private String edad;
     @Column(name = "NUMERO_CONTACTO")
     private String numeroContacto;
+    @Column(name = "DIRECCION")
+    private String direccion;
 
 }

@@ -11,6 +11,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.apache.kafka.common.protocol.types.Field;
 
 @Entity
 @Getter
@@ -36,5 +37,7 @@ public class ClienteEntity {
     private String edad;
     @Column(name = "NUMERO_CONTACTO")
     private String numeroContacto;
+    @Column(name = "DIRECCION")
+    private String direccion;
 
 }

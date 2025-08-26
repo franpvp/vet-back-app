@@ -18,7 +18,7 @@ import lombok.Setter;
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name = "MASCOTA")
+@Table(name = "MASCOTAS")
 public class MascotaEntity {
 
     @Id
@@ -26,6 +26,10 @@ public class MascotaEntity {
     private Long id;
     @Column(name = "NOMBRE")
     private String nombre;
+    @Column(name = "ESPECIE")
+    private String especie;
+    @Column(name = "RAZA")
+    private String raza;
     @Column(name = "EDAD")
     private Integer edad;
     @Column(name = "PESO")

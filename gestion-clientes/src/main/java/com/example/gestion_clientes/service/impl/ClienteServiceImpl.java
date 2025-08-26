@@ -1,9 +1,11 @@
-package com.example.gestion_clientes.service;
+package com.example.gestion_clientes.service.impl;
 
 import com.example.gestion_clientes.dto.ClienteDto;
 import com.example.gestion_clientes.mapper.ClienteMapper;
 import com.example.gestion_clientes.persistence.entity.ClienteEntity;
 import com.example.gestion_clientes.persistence.repository.ClienteRepository;
+import com.example.gestion_clientes.service.ClienteService;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +15,7 @@ import java.util.Optional;
 
 @Service
 @Slf4j
-public class ClienteServiceImpl implements ClienteService{
+public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepository clienteRepository;
 
@@ -49,11 +51,17 @@ public class ClienteServiceImpl implements ClienteService{
 
     }
 
-    @Override
-    public ClienteDto crearCliente(ClienteDto clienteDto) {
-        ClienteEntity clienteEntity = ClienteMapper.clienteDtoToEntity(clienteDto);
-        clienteRepository.save(clienteEntity);
-        return null;
+    @Transactional
+    public ClienteDto crearCliente(ClienteDto dto){
+        if (dto == null) throw new IllegalArgumentException("Body requerido");
+
+        // mapear a entity y forzar INSERT
+        ClienteEntity entity = ClienteMapper.clienteDtoToEntity(dto);
+        entity.setId(null);
+
+        ClienteEntity saved = clienteRepository.save(entity);
+        // IMPORTANT: saved no debe ser null. Si fuese null, algo raro pasa en tu repo/tx.
+        return ClienteMapper.clienteEntityToDto(saved);
     }
 
     @Override

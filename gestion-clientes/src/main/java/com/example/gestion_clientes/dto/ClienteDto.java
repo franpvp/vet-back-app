@@ -16,6 +16,8 @@ import jakarta.validation.constraints.NotNull;
 @NoArgsConstructor
 public class ClienteDto {
 
+    @NotNull(message = "El id del cliente no puede ser nulo")
+    private Long id;
     @NotNull(message = "El rut del cliente no puede ser nulo")
     private String rut;
     @NotNull(message = "El nombre del cliente no puede ser nulo")
@@ -28,5 +30,7 @@ public class ClienteDto {
     private String edad;
     @NotNull(message = "El numero de contacto del cliente no puede ser nulo")
     private String numeroContacto;
+    @NotNull(message = "La direccion del cliente no puede ser nulo")
+    private String direccion;
 
 }

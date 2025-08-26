@@ -6,6 +6,7 @@ import com.example.mascotas.persistence.entity.MascotaEntity;
 import com.example.mascotas.service.MascotaService;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,10 +14,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-@RequestMapping("/api/v1")
+@RestController
+@RequestMapping("/api/mascotas/v1")
+@CrossOrigin(origins = "http://localhost:4200")
 public class MascotaController {
 
     private final MascotaService mascotaService;
@@ -32,7 +36,7 @@ public class MascotaController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<MascotaDto> obtenerMascota(@PathVariable("{id}") Long id) {
+    public ResponseEntity<MascotaDto> obtenerMascota(@PathVariable Long id) {
         MascotaDto mascotaDto = mascotaService.obtenerMascota(id);
         return ResponseEntity.ok(mascotaDto);
     }
@@ -51,7 +55,7 @@ public class MascotaController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<EliminarMascotaDto> eliminarMascota(@NotNull @PathVariable("{id}") Long id) {
+    public ResponseEntity<EliminarMascotaDto> eliminarMascota(@NotNull @PathVariable Long id) {
         EliminarMascotaDto eliminarMascotaDto = new EliminarMascotaDto("Se ha eliminado la mascota con id [{}]" + id);
         mascotaService.eliminarMascota(id);
 

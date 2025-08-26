@@ -33,6 +33,6 @@ public class MascotaEntity {
     @Column(name = "RAZA")
     private String raza;
     @Column(name = "ID_CLIENTE")
-    private Long idCliente; // foreign KEY
+    private Long idCliente;
 
 }

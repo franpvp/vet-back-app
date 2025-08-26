@@ -1,9 +1,11 @@
 package com.example.mascotas.service;
 
 import com.example.mascotas.dto.MascotaDto;
+import com.example.mascotas.exception.MascotaNotFoundException;
 import com.example.mascotas.mapper.MascotaMapper;
 import com.example.mascotas.persistence.entity.MascotaEntity;
 import com.example.mascotas.persistence.repository.MascotaRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -30,14 +32,10 @@ public class MascotaServiceImpl implements MascotaService{
     }
 
     @Override
+    @Transactional
     public MascotaDto obtenerMascota(Long id) {
-        Optional<MascotaEntity> mascotaEntityOptional = mascotaRepository.findById(id);
-        if (!mascotaEntityOptional.isPresent()){
-            log.info("No se ha encontrado la mascota con id [{}]", mascotaEntityOptional.get().getId());
-            return null;
-        }
-        MascotaEntity mascotaEntity = mascotaEntityOptional.get();
-
+        MascotaEntity mascotaEntity = mascotaRepository.findById(id)
+                .orElseThrow(() -> new MascotaNotFoundException(id));
         return MascotaMapper.mascotaEntityToDto(mascotaEntity);
     }
 
